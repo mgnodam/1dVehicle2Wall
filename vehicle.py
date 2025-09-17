@@ -5,8 +5,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 class Vehicle:
-    def __init__(self, lvcl=0.5, kvcl=50, rhovcl=7800, cpvcl=500,  # propriedades do sólido (carcaça do carro)
-                 hvcl=15, Tamb=25, q_motor=500, npoints=20, dt=0.1):
+    def __init__(self, lvcl=0.5, kvcl=71, rhovcl=7800, cpvcl=500,  # propriedades do sólido (carcaça do carro)
+                 hvcl=1500, Tamb=25, q_motor=50000, npoints=20, dt=10):
         self.lvcl = lvcl
         self.kvcl = kvcl
         self.rhovcl = rhovcl
@@ -47,9 +47,9 @@ class Vehicle:
         dx0 = dx
         dxN = dx
         a[0,:] = 0
-        a[0,0] = -kvcl/dx0 + hvcl
+        a[0,0] = -kvcl/dx0
         a[0,1] =  kvcl/dx0
-        b[0]   = hvcl*Tamb + q_motor   # entrada de calor do motor
+        b[0]   = -q_motor   # entrada de calor do motor
 
         a[-1,:] = 0
         a[-1,-2] = -kvcl/dxN
@@ -74,6 +74,22 @@ class Vehicle:
         ai= np.linalg.inv(a)
         self.T= np.dot(ai,b)
     
-    def get_surface_temperature(self):
+    def get_surface_temperature(self,Tamb):
         """Temperatura da superfície externa (em contato com o ar)"""
-        return self.T[0]
+        return self.T[-1]
+    
+if __name__ == "__main__":
+    carro = Vehicle()
+    print(carro.get_surface_temperature(25))
+    tempo=[]
+    temperaturas=[]
+    iter=0
+    while iter <=10000000:
+        carro.step()
+        print(carro.get_surface_temperature(25))
+        iter+=1
+        tempo.append(iter*dt)
+        temperaturas.append(carro.T[0])
+        plt.plot(tempo,temperaturas,'bo-')
+        plt.pause(0.001)
+        plt.clf()

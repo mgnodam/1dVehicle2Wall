@@ -12,7 +12,7 @@ dxvcl= lvcl/npointsvcl
 
 ############# AR ##############
 npoints= 50
-dt= 0.1
+dt= 10
 
 
 dx= l/npoints

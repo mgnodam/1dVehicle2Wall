@@ -1,6 +1,6 @@
 ########## AR ###############
 
-l= 5 #CompSim
+l= 5 #m
 k= 0.026 #Kar
 cv= 0.718
 rho= 1.225
@@ -19,8 +19,8 @@ Tvcl= 70
 qrvcl= 100
 
 lvcl=0.5 
-kvcl=50 
+kvcl=71
 rhovcl=7800
-cpvcl=500 #propriedades do sólido (carcaça do carro)
+cpvcl = 470 #propriedades do sólido (carcaça do carro)
 hvcl=15
-q_motor=500
+q_motor=150000

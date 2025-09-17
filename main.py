@@ -28,6 +28,8 @@ plt.show()
 ################################ SOLUCAO #####################################
 paramsvcl=()
 
+carro= Vehicle()
+
 T= Tinit.copy()
 
 a= np.zeros((npoints,npoints))
@@ -53,6 +55,9 @@ errPrev= 9999999
 n=0
 
 while errPrev >= stopErr:
+
+    
+
     for i in range(1,npoints-1):
         dx1= abs(x[i-1] - x[i])
         dx2= abs(x[i]- x[i+1])
@@ -70,7 +75,14 @@ while errPrev >= stopErr:
     Tprev=T.copy()
     T= np.dot(ai,b)
 
-    errPrev=sum(abs(T-Tprev))
+    #errPrev=sum(abs(T-Tprev))
+    carro.step()
+
+    Tvcl= carro.get_surface_temperature(T[0])
+    b[0]   = h*Tvcl -qrvcl
+    
+    print(carro.get_surface_temperature(T[0]))
+    
     n+=1
 
     # Impressão de dados
